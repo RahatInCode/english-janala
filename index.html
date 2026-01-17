@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> 
+    <title>English-জানালা</title>
+</head>
+<style>
+</style>
+<body>
+
+    <!-- navbar -->
+   <div class="flex justify-between p-4 bg-[#C6BDBD]" id="navbar" hidden>
+    <div class="flex justify-start">
+        <h2 class="mt-3 font-extrabold">English</h2>
+        <img src="assets/logo.png" alt="">
+        <h3 class="mt-3 font-extrabold">জানালা</h3>
+     </div>
+
+     <div class="space-x-4">
+        <button class="btn  btn-outline btn-primary " id="faq-btn"><i class="fa-solid fa-circle-question"></i>FAQ</button>
+        <button class="btn  btn-outline btn-primary" id="learn-btn"><i class="fa-solid fa-book-open"></i>Learn</button>
+        <button class="btn  btn-outline btn-primary" onclick="hideElement()"><i class="fa-solid fa-right-from-bracket"></i>Logout</button>
+     </div>
+   </div>
+  <!-- Hero Section -->
+<section class="flex items-center justify-between gap-8 min-h-screen px-10" id="banner">
+<div class="flex flex-col gap-4 w-full max-w-md">
+    <h3 class="text-5xl font-bold"><span class="text-[#08b6ff]">English</span>
+         is easy!!</h3>
+    <p class="text-lg text-gray-600 leading-relaxed">আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন হন অথবা আপনার দক্ষতা বাড়াতে চান, আমাদের Interactive Lessons আপনাকে নিয়ে যাবে অন্য একটি Level এ</p>
+    <input id="input-name" type="text" placeholder="Enter your name" class="input input-bordered input-lg " required>
+    <input type="number" name="" id="input-password" placeholder="Enter Your Password" class="input input-bordered input-lg " required>
+    <div>
+        <button class="btn btn-primary btn-lg" id="getStarted-btn">Get started</button>
+    </div>
+</div>
+
+<div class="max-w-2xl">
+    <img src="assets/hero-student.png" alt="">
+</div>
+</section>
+<!-- loader section -->
+ <div id="loader" class="text-center items-center" hidden>
+  <span class="loading loading-spinner text-secondary "></span>
+ </div>
+<!-- vocabulary section -->
+ <div class="py-10 text-2xl text-center font-bold">
+  <h3><span class="text-[#08b6ff]">Let's</span> learn vocabularies</h3>
+ </div>
+<div id="vocab-container" class="flex justify-center py-16 gap-8 bg-[#F8F8F8]" hidden>
+</div>
+
+<section id="word-container" class="w-11/12 mx-auto grid grid-cols-3 gap-4 bg-[#F8F8F8]" hidden>
+
+</section>
+<!-- faq section -->
+<section class="flex gap-6 flex-col" id="faq-section" hidden>
+    <h2 class="text-2xl text-center"><span class="text-[#00BCFF] font-bold ">Frequently</span> asked questions</h2>
+    <div class="collapse collapse-plus bg-base-100 border border-base-300">
+       <input type="radio" name="my-accordion-3" checked="checked" />
+       <div class="collapse-title font-semibold"> the difference between var, let, and const</div>
+       <div class="collapse-content text-sm">var , let and const are the ways we can declare a variable . Though their works are the same but they have some key differences . var is back dated and not used anymore in professional level , let lets to re declare a variable but const doesn't let you re declare a variable again , it's constant like it's name says.</div>
+     </div>
+     <div class="collapse collapse-plus bg-base-100 border border-base-300">
+        <input type="radio" name="my-accordion-3" />
+        <div class="collapse-title font-semibold">the difference between map(), forEach(), and filter()</div> <!-- Closing this div -->
+        <div class="collapse-content text-sm">map creates a new array by applying a function to each element in the array. forEach returns undefined. It's mainly used for side effects (like modifying external variables or logging values) rather than transforming data. filter() Creates a new array containing only the elements that satisfy a condition.</div>
+    </div>
+    
+     <div class="collapse collapse-plus bg-base-100 border border-base-300">
+       <input type="radio" name="my-accordion-3" />
+       <div class="collapse-title font-semibold"> explain arrow functions and how they are different from regular functions</div>
+       <div class="collapse-content text-sm">arrow function is short way to declare a function . when we need a function just for once mostly then we use arrow function</div>
+     </div>
+     <div class="collapse collapse-plus bg-base-100 border border-base-300">
+       <input type="radio" name="my-accordion-3" />
+       <div class="collapse-title font-semibold">  how JavaScript Promises work?</div>
+       <div class="collapse-content text-sm">when we fetch a data javascript promises tells the browser that heyy i have some data . and then we can see the data declaring them</div>
+     </div>
+     <div class="collapse collapse-plus bg-base-100 border border-base-300">
+       <input type="radio" name="my-accordion-3" />
+       <div class="collapse-title font-semibold"> how closures work in JavaScript?</div>
+       <div class="collapse-content text-sm">A closure is a function that "remembers" its lexical environment (eg., the variables that were in scope when it was created ) , even after the function that created it has finished executing. In simple terms, closures allow a function to access variables from its outer (enclosing) scope even after the outer function has returned.</div>
+     </div>
+</section>
+<!-- footer section -->
+ <section class="flex justify-between mx-36 my-28" >
+  <div>
+    <div class="flex">
+        <h2 class="text-center font-bold mt-3">English</h2>
+        <img src="assets/logo.png" alt="">
+        <h2 class="mt-3 font-bold">জানালা</h2>
+       </div>
+       <div>
+           <span class="font-bold">ইংরেজি শিখুন সহজে</span>
+           <h3 class="font-normal">Providing ED-Tech Applications since 2025</h3>
+       </div>
+  </div>
+
+  <div>
+    <h2>Follow us</h2>
+   <a href="https://www.facebook.com" target="_blank"> <i class="fa-brands fa-facebook"></i></a>
+    <a href="https://www.twitter.com" target="_blank"><i class="fa-brands fa-twitter"></i></a>
+   <a href="https://www.youtube.com" target="_blank"> <i class="fa-brands fa-youtube"></i></a>
+    <a href="https://www.instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+  </div>
+ </section>
+ <!-- Open the modal using ID.showModal() method -->>
+<dialog id="word-modal" class="modal modal-bottom sm:modal-middle">
+  <div class="modal-box">
+  <div id="details-container">
+    
+  </div>
+    <div class="modal-action flex justify-start">
+      <form method="dialog">
+        <!-- if there is a button in form, it will close the modal -->
+        <button class="btn btn-primary ">Complete learning</button>
+      </form>
+    </div>
+  </div>
+</dialog>
+    <script src="script.js"></script>
+</body>
+</html>
+
